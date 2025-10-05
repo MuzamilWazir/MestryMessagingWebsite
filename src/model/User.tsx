@@ -6,8 +6,15 @@ export interface Message extends Document {
 }
 
 const MessageSchema: Schema<Message> = new Schema({
-  content: { type: String, required: true },
-  createdAt: { type: Date, required: true, default: Date.now },
+  content: {
+    type: String,
+    required: true,
+  },
+  createdAt: {
+    type: Date,
+    required: true,
+    default: Date.now,
+  },
 });
 
 export interface User extends Document {
@@ -58,6 +65,8 @@ const UserSchema: Schema<User> = new Schema({
   message: [MessageSchema],
 });
 
-const UserModel = (mongoose.models.User as mongoose.Model<User>) || mongoose.model<User>("User", UserSchema);
+const UserModel =
+  (mongoose.models.User as mongoose.Model<User>) ||
+  mongoose.model<User>("User", UserSchema);
 
 export default UserModel;
